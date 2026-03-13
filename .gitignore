@@ -1,0 +1,39 @@
+# PHP
+/vendor/
+composer.lock
+*.php~
+.phan/
+.phpunit.result.cache
+phpunit.xml
+
+# 环境与配置（含敏感信息）
+.env
+.env.local
+.env.*.local
+config/local.php
+
+# 上传与运行时
+/public/uploads/
+/public/storage/
+/storage/logs/
+/storage/cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# 依赖与构建
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 测试与覆盖率
+coverage/
+.nyc_output/
+phpunit.xml
+
+# Docker 本地覆盖（可选）
+docker-compose.override.yml

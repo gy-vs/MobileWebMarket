@@ -1,0 +1,968 @@
+/**
+ * 前台样式 - VOYAGE 风格 (移动端优先)
+ * 柔和优雅 + 京东式布局
+ */
+
+/* === CSS 变量 === */
+:root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --accent-color: #10b981;
+    --accent-hover: #059669;
+    --price-color: #dc2626;
+    --border-color: #e2e8f0;
+    --border-light: #f1f5f9;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+}
+
+/* === 基础重置 === */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 70px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* === 自定义滚动条 === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* === 选中样式 === */
+::selection { background-color: var(--accent-color); color: white; }
+
+/* === 容器 === */
+.container {
+    padding: 12px 16px 24px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* === 顶栏 === */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 16px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topbar .title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.topbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar .logo-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--text-primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* === 底部导航 === */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+    flex: 1;
+    padding: 8px 0;
+    transition: all 0.2s;
+    gap: 4px;
+}
+
+.bottom-nav a:hover,
+.bottom-nav a.active {
+    color: var(--accent-color);
+}
+
+.bottom-nav .icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* === 轮播图 === */
+.banner-wrap {
+    margin: 0 -16px 16px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.banner-wrap img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 2.5 / 1;
+    object-fit: cover;
+}
+
+.banner-indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+}
+
+.banner-indicators span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+}
+
+.banner-indicators span.active {
+    background: white;
+    width: 18px;
+    border-radius: 3px;
+}
+
+/* === 快捷入口 (京东风格) === */
+.quick-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.quick-nav .icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--accent-color);
+}
+
+.quick-nav span {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* === 区块标题 === */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+.section-more {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.section-more:hover {
+    color: var(--accent-color);
+}
+
+/* === 商品网格 === */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-card .img-wrap {
+    aspect-ratio: 1;
+    background: var(--bg-color);
+    overflow: hidden;
+    position: relative;
+}
+
+.product-card .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .img-wrap img {
+    transform: scale(1.05);
+}
+
+.product-card .tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.product-card .info {
+    padding: 12px;
+}
+
+.product-card .name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.product-card .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.product-card .price {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--price-color);
+}
+
+.product-card .price-unit {
+    font-size: 12px;
+}
+
+.product-card .price-old {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+/* === 卡片 === */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+}
+
+.card-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-light);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-body {
+    padding: 16px;
+}
+
+/* === 按钮 === */
+.btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+    padding: 12px 28px !important;
+    background: var(--text-primary) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.4 !important;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    color: white !important;
+}
+
+.btn-primary {
+    background: var(--accent-color) !important;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover) !important;
+}
+
+.btn-danger {
+    background: var(--price-color) !important;
+}
+
+.btn-outline {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.btn-outline:hover {
+    background: var(--bg-color) !important;
+    border-color: var(--text-primary) !important;
+}
+
+.btn-block {
+    display: flex !important;
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+}
+
+/* === 表单 === */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="email"],
+textarea,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-color);
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: var(--card-bg);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* textarea 与 input 保持一致的内边距 */
+textarea {
+    padding: 14px 16px !important;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+/* === 链接 === */
+a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* === 分页 === */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.pagination a,
+.pagination span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.pagination a:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.pagination .current {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* === 空状态 === */
+.empty-tip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    min-height: 50vh;
+    color: var(--text-muted);
+}
+
+.empty-tip .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--border-light);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    opacity: 0.6;
+}
+
+.empty-tip .icon .iconify {
+    font-size: 40px;
+    color: var(--text-muted);
+}
+
+.empty-tip p {
+    font-size: 15px;
+    margin-bottom: 0;
+    color: var(--text-secondary);
+}
+
+.empty-tip .btn {
+    margin-top: 20px;
+}
+
+.empty-tip a.btn {
+    color: white;
+}
+
+/* === 购物车 === */
+.cart-item {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item .thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-color);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cart-item .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item .detail {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cart-item .name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cart-item .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-item .price {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--price-color);
+}
+
+/* === 数量控制 === */
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.qty-control button {
+    width: 32px;
+    height: 32px;
+    background: var(--bg-color);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.qty-control button:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+.qty-control span {
+    width: 40px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--card-bg);
+}
+
+/* === 购物车底栏 === */
+.cart-footer {
+    position: fixed;
+    bottom: 64px;
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 90;
+}
+
+.cart-footer .total-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.cart-footer .total-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--price-color);
+}
+
+.cart-footer .btn-checkout {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 32px;
+    background: var(--price-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+/* === 分类 === */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+}
+
+.category-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.category-item .icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.category-item .name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.category-item .count {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* === 用户中心 === */
+.user-header {
+    background: linear-gradient(135deg, var(--text-primary) 0%, #334155 100%);
+    color: white;
+    padding: 24px 16px;
+    margin: -12px -16px 16px;
+    text-align: center;
+}
+
+.user-header .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.user-header .name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.user-header .mobile {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.user-menu {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.user-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: background 0.2s;
+}
+
+.user-menu a:last-child {
+    border-bottom: none;
+}
+
+.user-menu a:hover {
+    background: var(--bg-color);
+}
+
+.user-menu a .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-menu a .icon {
+    width: 32px;
+    height: 32px;
+    background: var(--bg-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+}
+
+/* === 商品详情 === */
+.product-detail .gallery {
+    margin: -12px -16px 0;
+    aspect-ratio: 1;
+    background: var(--card-bg);
+}
+
+.product-detail .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-detail .info {
+    padding: 16px;
+    background: var(--card-bg);
+    margin-bottom: 12px;
+}
+
+.product-detail .price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.product-detail .price {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--price-color);
+}
+
+.product-detail .price-unit {
+    font-size: 14px;
+}
+
+.product-detail .price-old {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.product-detail .title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.product-detail .meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* 商品详情底栏：置于底部导航之上，仅加入购物车全宽 */
+.product-detail .actions {
+    position: fixed;
+    bottom: 64px;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    z-index: 110;
+}
+
+.product-detail .actions form {
+    width: 100%;
+}
+
+.product-detail .actions .btn-add-cart {
+    width: 100%;
+    justify-content: center;
+}
+
+/* === 特色横幅 === */
+.features-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.features-bar .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.features-bar .icon {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+}
+
+.features-bar .text {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* === 动画 === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* 商品详情等有底部 fixed 栏的页面：仅透明度淡入，避免 translateY 使固定栏随容器“降落” */
+@keyframes fadeInOpacity {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in-opacity {
+    animation: fadeInOpacity 0.3s ease-out;
+}
+
+/* === 响应式 === */
+@media (max-width: 360px) {
+    .product-grid {
+        gap: 8px;
+    }
+    
+    .product-card .info {
+        padding: 10px;
+    }
+    
+    .product-card .name {
+        font-size: 12px;
+    }
+    
+    .product-card .price {
+        font-size: 16px;
+    }
+}
